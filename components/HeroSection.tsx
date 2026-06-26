@@ -1,191 +1,152 @@
 "use client";
 
 import HeroIllustration from "@/components/icons/HeroIllustration";
+import ThreeJsBackground from "./ThreeJsBackground";
+import Image from "next/image";
 
 export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center pt-16 bg-mesh overflow-hidden"
+      className="relative min-h-screen flex items-center pt-24 pb-16 bg-mesh overflow-hidden"
       aria-labelledby="hero-headline"
     >
+      {/* 3D Background */}
+      <ThreeJsBackground />
+
       {/* Decorative background orbs */}
       <div
-        className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full pointer-events-none"
+        className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full pointer-events-none"
         style={{
-          background: "radial-gradient(circle, rgba(108,58,250,0.18) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(108,58,250,0.15) 0%, transparent 70%)",
+          filter: "blur(80px)",
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%)",
           filter: "blur(60px)",
         }}
         aria-hidden="true"
       />
-      <div
-        className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%)",
-          filter: "blur(50px)",
-        }}
-        aria-hidden="true"
-      />
 
-      {/* Subtle grid overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(30,42,74,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(30,42,74,0.25) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 items-center py-20 lg:py-0 min-h-screen">
-          {/* Left — copy */}
-          <div className="flex flex-col gap-6">
-            {/* Trust badge — animate-nav (50ms) */}
-            <div className="inline-flex items-center gap-2 self-start">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center min-h-[80vh]">
+          
+          {/* Left — massive copy (7 cols) */}
+          <div className="flex flex-col gap-8 lg:col-span-7 pt-12 lg:pt-0">
+            {/* Trust badge */}
+            <div className="inline-flex items-center gap-3 self-start animate-nav">
               <span
-                className="px-3 py-1 rounded-full text-xs font-semibold border font-primary animate-nav"
+                className="px-4 py-1.5 rounded-full text-sm font-bold border font-primary tracking-wide uppercase"
                 style={{
-                  background: "rgba(108,58,250,0.15)",
-                  borderColor: "rgba(108,58,250,0.4)",
+                  background: "rgba(108,58,250,0.1)",
+                  borderColor: "rgba(108,58,250,0.3)",
                   color: "var(--color-primary-light)",
                 }}
               >
-                ✦ Now in Public Beta
+                ✦ NeuralFlow AI 2.0
               </span>
-              <span className="text-xs text-muted animate-nav">
-                5,000+ teams onboarded
+              <span className="text-sm font-medium text-muted">
+                Public Beta Live
               </span>
             </div>
 
-            {/* Headline — animate-hero (0ms, 300ms) */}
+            {/* Massive Headline */}
             <h1
               id="hero-headline"
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight font-primary animate-hero"
+              className="text-[clamp(3.5rem,8vw,6.5rem)] font-black leading-[0.95] tracking-tighter font-primary animate-hero"
             >
-              Automate Everything{" "}
-              <span className="gradient-text-hero animate-gradient">
-                With Neural Precision
+              Beyond Automation.{" "}
+              <br className="hidden md:block" />
+              <span className="gradient-text-hero animate-gradient inline-block mt-2">
+                Pure Intelligence.
               </span>
             </h1>
 
-            {/* Sub-headline — animate-feature-1 (100ms) */}
-            <p className="text-lg sm:text-xl text-muted max-w-lg leading-relaxed animate-feature-1">
-              NeuralFlow AI turns your messy data pipelines into intelligent,
-              self-healing workflows. Cut manual work by <strong className="text-text-main">90%</strong> and
-              ship automations that actually work at scale.
+            {/* Sub-headline */}
+            <p className="text-xl sm:text-2xl text-muted max-w-2xl leading-relaxed animate-feature-1 font-medium">
+              We don&apos;t just connect your tools. We build self-healing, autonomous neural pipelines that eliminate <strong className="text-text-main">90%</strong> of manual operations.
             </p>
 
-            {/* CTAs — animate-feature-2 (175ms) */}
-            <div className="flex flex-col sm:flex-row gap-4 animate-feature-2">
+            {/* CTAs */}
+            <div className="flex flex-col sm:flex-row gap-5 animate-feature-2 mt-4">
               <a
                 href="#pricing"
                 id="hero-cta-primary"
-                className="btn-primary text-base text-center"
+                className="btn-primary text-lg text-center px-8 py-4"
               >
-                <span>Start Free — No Card Needed</span>
+                <span>Deploy Neural Core</span>
               </a>
               <a
                 href="#features"
                 id="hero-cta-secondary"
-                className="btn-outline text-base text-center flex items-center justify-center gap-2"
+                className="btn-outline text-lg text-center px-8 py-4 flex items-center justify-center gap-2"
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-label="Play demo video" role="img">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-label="Play demo video" role="img">
                   <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5"/>
                   <path d="M10 8.5l5 3.5-5 3.5V8.5z" fill="currentColor"/>
                 </svg>
-                Watch Demo
+                View Architecture
               </a>
             </div>
 
-            {/* Social proof micro-strip — animate-feature-3 (250ms) */}
-            <div className="flex items-center gap-4 mt-2 animate-feature-3">
-              {/* Avatar stack */}
-              <div className="flex -space-x-2" aria-label="Customer avatars">
+            {/* Social proof micro-strip */}
+            <div className="flex items-center gap-4 mt-6 animate-feature-3">
+              <div className="flex -space-x-3" aria-label="Customer avatars">
                 {["#8A63FB","#00D4FF","#FF6B6B","#22c55e","#6C3AFA"].map((color, i) => (
                   <span
                     key={i}
-                    className="w-8 h-8 rounded-full border-2 border-bg flex items-center justify-center text-xs font-bold"
+                    className="w-10 h-10 rounded-full border-2 border-bg flex items-center justify-center text-xs font-bold"
                     style={{ background: color }}
-                    aria-hidden="true"
-                  >
-                    {["A","B","C","D","E"][i]}
-                  </span>
+                  />
                 ))}
               </div>
-              <div>
-                <div className="flex items-center gap-1">
-                  {[1,2,3,4,5].map((s) => (
-                    <svg key={s} width="12" height="12" viewBox="0 0 12 12" fill="#FFD700" aria-hidden="true">
-                      <path d="M6 1l1.3 3.9H11L8 7.2l1.2 3.8L6 8.9l-3.2 2.1L4 7.2 1 4.9h3.7z"/>
-                    </svg>
-                  ))}
-                  <span className="text-xs text-muted ml-1">4.9/5</span>
-                </div>
-                <p className="text-xs text-muted">from 1,482 reviews</p>
+              <div className="flex flex-col">
+                <span className="text-sm font-bold text-text-main">Trusted by 5,000+ engineers</span>
+                <span className="text-xs text-muted">from top tier tech companies</span>
               </div>
             </div>
           </div>
 
-          {/* Right — hero illustration */}
-          <figure className="relative flex items-center justify-center animate-fade-in-up delay-200 lg:block hidden" aria-label="Neural network visualization">
-            {/* Spinning ring */}
-            <div
-              className="absolute inset-0 m-auto w-72 h-72 rounded-full border border-primary/20 animate-spin-slow pointer-events-none"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute inset-0 m-auto w-96 h-96 rounded-full border border-secondary/10 animate-spin-slow pointer-events-none"
-              style={{ animationDirection: "reverse", animationDuration: "20s" }}
-              aria-hidden="true"
-            />
-
-            <div className="animate-float">
-              <HeroIllustration className="w-full max-w-xl drop-shadow-2xl" />
+          {/* Right — Abstract Art & Illustration (5 cols) */}
+          <div className="relative lg:col-span-5 flex justify-center lg:justify-end animate-feature-4">
+            <div className="relative w-full max-w-lg aspect-[4/5] rounded-[2rem] overflow-hidden border border-border/50 card-glass shadow-2xl group">
+              {/* Abstract Generated Image Background */}
+              <Image 
+                src="/abstract-art.png" 
+                alt="Abstract futuristic UI" 
+                fill 
+                className="object-cover opacity-60 mix-blend-screen transition-transform duration-700 group-hover:scale-105"
+                priority
+              />
+              
+              {/* Glass Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent opacity-80" />
+              
+              {/* Floating UI Elements / SVGs */}
+              <div className="absolute inset-0 flex items-center justify-center p-8 animate-float">
+                <HeroIllustration />
+              </div>
+              
+              {/* Decorative data nodes */}
+              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-surface/80 backdrop-blur-md border border-border flex items-center justify-between">
+                <div className="flex flex-col gap-1">
+                  <span className="text-xs font-bold text-muted uppercase tracking-widest">System Status</span>
+                  <span className="text-sm font-bold text-success flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
+                    Neural Core Online
+                  </span>
+                </div>
+                <div className="text-right">
+                  <span className="text-2xl font-black font-primary text-text-main">99.99%</span>
+                </div>
+              </div>
             </div>
+          </div>
 
-            {/* Floating stat card 1 */}
-            <aside
-              className="absolute top-8 right-0 card-glass rounded-xl p-3 flex items-center gap-3 animate-slide-in-right"
-              style={{ animationDelay: "0.6s", animationFillMode: "both" }}
-              aria-label="Stat: 10M automations run"
-            >
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(0,212,255,0.15)" }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#00D4FF" aria-hidden="true">
-                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                </svg>
-              </div>
-              <div>
-                <p className="text-xs font-bold text-text-main font-primary">10M+</p>
-                <p className="text-xs text-muted">automations run</p>
-              </div>
-            </aside>
-
-            {/* Floating stat card 2 */}
-            <aside
-              className="absolute bottom-12 left-0 card-glass rounded-xl p-3 flex items-center gap-3 animate-slide-in-right"
-              style={{ animationDelay: "0.8s", animationFillMode: "both" }}
-              aria-label="Stat: 99.9% uptime"
-            >
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(34,197,94,0.15)" }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M20 7L9 18l-5-5" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round"/>
-                </svg>
-              </div>
-              <div>
-                <p className="text-xs font-bold text-text-main font-primary">99.9%</p>
-                <p className="text-xs text-muted">uptime SLA</p>
-              </div>
-            </aside>
-          </figure>
-        </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float" aria-hidden="true">
-        <div className="w-6 h-10 rounded-full border border-border flex items-start justify-center pt-2">
-          <div className="w-1 h-2 rounded-full bg-primary animate-bounce" />
         </div>
       </div>
     </section>

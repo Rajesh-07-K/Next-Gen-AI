@@ -176,56 +176,89 @@ export default function FeaturesSection() {
           </p>
         </header>
 
-        {/* ── DESKTOP: Bento Grid (≥768px) ── */}
+        {/* ── DESKTOP: Asymmetrical Bento Grid (≥768px) ── */}
         <div
-          className="hidden md:grid gap-6"
-          style={{ gridTemplateColumns: "repeat(3, 1fr)" }}
+          className="hidden md:grid gap-6 grid-cols-3 auto-rows-[280px]"
           role="list"
           aria-label="Features grid"
         >
-          {FEATURES.map(({ Icon, title, description, tag, color }, i) => (
-            <article
-              key={title}
-              ref={(el) => { bentoCardRefs.current[i] = el; }}
-              role="listitem"
-              className={`rounded-2xl p-6 cursor-default animate-feature-${i + 1}`}
-              style={{
-                background: "rgba(15,22,41,0.6)",
-                border: "1px solid var(--color-border)",
-                /* Step 5: structural layout changes = 300ms ease-in-out */
-                transition: "transform 300ms ease-in-out, border-color 300ms ease-in-out, box-shadow 300ms ease-in-out",
-              }}
-              onMouseEnter={() => handleBentoEnter(i)}
-              onMouseLeave={() => handleBentoLeave(i)}
-            >
-              {/* Icon + tag */}
-              <div className="flex items-start justify-between mb-4">
-                <Icon className="w-12 h-12" />
-                <span
-                  className="text-xs font-semibold px-2.5 py-1 rounded-full font-primary"
-                  style={{
-                    background: `${color}22`,
-                    color,
-                    border: `1px solid ${color}44`,
-                  }}
-                >
-                  {tag}
-                </span>
-              </div>
-              <h3 className="text-lg font-bold font-primary text-text-main mb-2">{title}</h3>
-              <p className="text-muted text-sm leading-relaxed">{description}</p>
-              {/* Hover arrow */}
-              <div
-                className="mt-4 flex items-center gap-1 text-sm font-medium font-primary"
-                style={{ color }}
+          {FEATURES.map(({ Icon, title, description, tag, color }, i) => {
+            
+            // Asymmetrical grid logic
+            let spanClass = "";
+            let titleSize = "text-xl";
+            const iconClass = "w-12 h-12 mb-4 relative z-10";
+            let bgIconClass = "hidden";
+            
+            if (i === 0) {
+              spanClass = "col-span-2 row-span-2";
+              titleSize = "text-4xl";
+              bgIconClass = "absolute -right-12 -bottom-12 w-96 h-96 opacity-5 pointer-events-none z-0";
+            } else if (i === 3) {
+              spanClass = "col-span-2";
+              titleSize = "text-2xl";
+              bgIconClass = "absolute -right-8 -top-8 w-64 h-64 opacity-5 pointer-events-none z-0";
+            } else if (i === 5) {
+              spanClass = "col-span-3";
+              titleSize = "text-3xl";
+              bgIconClass = "absolute right-12 top-1/2 -translate-y-1/2 w-64 h-64 opacity-5 pointer-events-none z-0";
+            } else {
+              spanClass = "col-span-1";
+            }
+
+            return (
+              <article
+                key={title}
+                ref={(el) => { bentoCardRefs.current[i] = el; }}
+                role="listitem"
+                className={`relative rounded-3xl p-8 overflow-hidden cursor-default animate-feature-${i + 1} ${spanClass} flex flex-col justify-between`}
+                style={{
+                  background: "rgba(15,22,41,0.4)",
+                  backdropFilter: "blur(20px)",
+                  border: "1px solid var(--color-border)",
+                  transition: "transform 300ms ease-in-out, border-color 300ms ease-in-out, box-shadow 300ms ease-in-out",
+                }}
+                onMouseEnter={() => handleBentoEnter(i)}
+                onMouseLeave={() => handleBentoLeave(i)}
               >
-                Learn more
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-                </svg>
-              </div>
-            </article>
-          ))}
+                {/* Background bleed icon */}
+                <div className={bgIconClass} style={{ color }}>
+                  <Icon className="w-full h-full" />
+                </div>
+
+                <div className="relative z-10">
+                  <div className="flex items-start justify-between mb-6">
+                    <div className={iconClass} style={{ color }}>
+                      <Icon className="w-full h-full" />
+                    </div>
+                    <span
+                      className="text-xs font-bold px-3 py-1.5 rounded-full font-primary uppercase tracking-widest"
+                      style={{
+                        background: `${color}15`,
+                        color,
+                        border: `1px solid ${color}33`,
+                      }}
+                    >
+                      {tag}
+                    </span>
+                  </div>
+                  <h3 className={`${titleSize} font-black font-primary text-text-main mb-3 tracking-tight`}>{title}</h3>
+                  <p className="text-muted text-base leading-relaxed max-w-md">{description}</p>
+                </div>
+                
+                {/* Hover arrow */}
+                <div
+                  className="relative z-10 mt-6 flex items-center gap-2 text-sm font-bold font-primary uppercase tracking-wider"
+                  style={{ color }}
+                >
+                  Explore Module
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
+                  </svg>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         {/* ── MOBILE: Accordion (<768px) ── */}
